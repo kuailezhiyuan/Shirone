@@ -1,3 +1,6 @@
+# 文章只索引纯数字地址，避免主题文件名路由与数字 permalink 重复收录。
+# 新增文章的任意长度数字序号都会自动匹配；静态栏目仅纳入当前开启的内容页。
+glob: "{posts/<[0-9]:1,>/index.html,{about,friends,projects}/**/*.html}"
 exclude_selectors:
   - "span.katex"
   - "span.katex-display"

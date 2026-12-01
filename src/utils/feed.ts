@@ -70,6 +70,15 @@ export async function getFeedPosts(site: URL): Promise<FeedPostItem[]> {
 	return Promise.all(
 		blog.map(async (post) => {
 			const isEncrypted = isEncryptedPost(post.data);
+			const postUrl = new URL(getPostUrl(post), site).href;
+			const absoluteUrl = (value: string | undefined) => {
+				if (!value) return value;
+				try {
+					return new URL(value, postUrl).href;
+				} catch {
+					return value;
+				}
+			};
 			let contentHtml: string;
 
 			if (isEncrypted) {
@@ -96,10 +105,19 @@ export async function getFeedPosts(site: URL): Promise<FeedPostItem[]> {
 						...sanitizeHtml.defaults.allowedAttributes,
 						img: ["src", "alt", "title", "width", "height"],
 					},
+					transformTags: {
+						a: (tagName, attribs) => ({
+							tagName,
+							attribs: { ...attribs, href: absoluteUrl(attribs.href) ?? "" },
+						}),
+						img: (tagName, attribs) => ({
+							tagName,
+							attribs: { ...attribs, src: absoluteUrl(attribs.src) ?? "" },
+						}),
+					},
 				});
 			}
 
-			const postUrl = new URL(getPostUrl(post), site).href;
 			const pubDate = getPublishedInstant(post.data);
 			const updated = getUpdatedInstant(post.data);
 

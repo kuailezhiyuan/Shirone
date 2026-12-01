@@ -54,7 +54,7 @@ corepack pnpm build
 
 ## GitHub Pages
 
-在私有内容仓提交并推送 `main` 后，`Build site for GitHub Pages` 会拉取主题仓的 `main`，打包并将静态文件推到公开仓的 `pages` 分支。公开仓的 `Publish GitHub Pages` 接着发布 `site/`。内容仓的定时任务每 15 分钟检查双仓版本，发现单独更新了主题时也会部署。需要立即重建时，可在内容仓的 Actions 手动运行同一个工作流。
+在私有内容仓提交并推送 `main` 后，`Build site for GitHub Pages` 会拉取主题仓的 `main`，打包并将静态文件推到公开仓的 `pages` 分支。公开仓的 `Publish GitHub Pages` 接着发布 `site/`。内容仓的定时任务每小时检查双仓版本，发现单独更新了主题时也会部署。需要立即重建时，可在内容仓的 Actions 手动运行同一个工作流。
 
 构建时才覆盖网址和 `/shirone-blog/` 路径，本地预览仍从根路径访问。发布分支由工作流维护。主题仓的 `Shirone private build to Pages` 部署密钥对应内容仓 Actions 的 `PAGES_PUBLISH_KEY`，其授权范围是这个公开仓库。
 

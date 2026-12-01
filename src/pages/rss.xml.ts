@@ -1,5 +1,6 @@
 import rss from "@astrojs/rss";
 import { escapeXml, getFeedPosts } from "@utils/feed";
+import { url } from "@utils/url-utils";
 import type { APIContext } from "astro";
 import { siteConfig } from "@/config";
 
@@ -10,7 +11,7 @@ export async function GET(context: APIContext): Promise<Response> {
 	return rss({
 		title: siteConfig.title,
 		description: siteConfig.subtitle || "No description",
-		site: site.href,
+		site: new URL(url("/"), site).href,
 		items: posts.map((post) => ({
 			title: post.title,
 			pubDate: post.pubDate,

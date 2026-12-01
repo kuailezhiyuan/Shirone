@@ -271,8 +271,8 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		}}></style>
 
 		<slot name="head"></slot>
-		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
-		<link rel="alternate" type="application/atom+xml" title={profileConfig.name} href={`${Astro.site}atom.xml`}/>
+		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={new URL(url('rss.xml'), Astro.site ?? siteConfig.site).href}/>
+		<link rel="alternate" type="application/atom+xml" title={profileConfig.name} href={new URL(url('atom.xml'), Astro.site ?? siteConfig.site).href}/>
 	</head>
 	<body
 		class="min-h-screen transition"

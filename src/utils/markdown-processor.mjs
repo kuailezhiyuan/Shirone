@@ -6,7 +6,6 @@ import rehypeSlug from "rehype-slug";
 import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
-import { visit } from "unist-util-visit";
 import { siteConfig } from "../config/siteConfig.ts";
 import { i18n } from "../i18n/translation.ts";
 import { remarkCodeTree } from "../plugins/markdown/code/remark-code-tree.mjs";
@@ -71,27 +70,6 @@ const fieldI18nKeys = {
 	optional: "fieldOptional",
 	deprecated: "fieldDeprecated",
 };
-
-function rebaseMarkdownUrls() {
-	const base = (siteConfig.base ?? "/").replace(/\/+$/, "");
-	if (!base) return;
-	return (tree) => {
-		visit(tree, "element", ({ properties }) => {
-			for (const key of ["href", "src"]) {
-				const value = properties[key];
-				if (
-					typeof value === "string" &&
-					value.startsWith("/") &&
-					!value.startsWith("//") &&
-					value !== base &&
-					!value.startsWith(`${base}/`)
-				) {
-					properties[key] = `${base}${value}`;
-				}
-			}
-		});
-	};
-}
 
 /**
  * 站点统一 Remark 插件链（单一事实来源）
@@ -204,7 +182,6 @@ export const siteRehypePlugins = [
 	],
 	rehypeResponsiveTables,
 	rehypeMermaidFallback,
-	rebaseMarkdownUrls,
 ];
 
 /**

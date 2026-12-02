@@ -184,14 +184,13 @@ function isActive(link: (typeof links)[number]): boolean {
 	loadTopAppBar();
 </script>
 
-{import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js'), baseUrl: url('/')}}>
+{import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
 window.__loadPagefind = function() {
 	if (window.__pagefindLoadingPromise) return window.__pagefindLoadingPromise;
 	window.__pagefindLoadingPromise = (async () => {
 		try {
 			const pagefind = await import(scriptUrl);
 			await pagefind.options({
-				baseUrl,
 				excerptLength: 20
 			});
 			window.pagefind = pagefind;

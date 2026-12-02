@@ -1,5 +1,4 @@
 import { buildAtomXml, getFeedPosts } from "@utils/feed";
-import { url } from "@utils/url-utils";
 import type { APIContext } from "astro";
 import { profileConfig, siteConfig } from "@/config";
 
@@ -12,8 +11,8 @@ export async function GET(context: APIContext): Promise<Response> {
 		subtitle: siteConfig.subtitle || "No description",
 		lang: siteConfig.lang,
 		author: profileConfig.name,
-		siteUrl: new URL(url("/"), site).href,
-		feedUrl: new URL(url("atom.xml"), site).href,
+		siteUrl: site.href,
+		feedUrl: new URL("atom.xml", site).href,
 		items: posts,
 	});
 

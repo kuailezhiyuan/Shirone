@@ -77,17 +77,3 @@ artifacts/lighthouse/*
 
 # generated AI skills plugin packages
 artifacts/shirone-ai-*
-
-# Content repository, materialized by pnpm content:sync
-/src/content/
-/src/data/*.ts
-/src/user/user-config.ts
-/src/config/FooterConfig.html
-/src/assets/images/
-/src/assets/fonts/user/
-/public/images/
-/public/assets/banner/
-/public/assets/music/
-/public/assets/projects/
-/public/assets/anime/*.webp
-/public/img/

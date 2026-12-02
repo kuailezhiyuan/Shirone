@@ -1,0 +1,3 @@
+{
+  "buildCommand": "npx --yes pnpm@11.28.2 run build && node .content-src/.github/post-ids.mjs --check .content-src"
+}

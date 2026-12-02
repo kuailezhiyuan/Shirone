@@ -52,11 +52,9 @@ corepack pnpm build
 `dev` 和 `build` 都会先自动同步内容。构建产物在 `dist/`。
 文章的 `published` 是日历日期，`publishedAt` 保存原发布时间；两者应落在 Asia/Shanghai 的同一天。
 
-## GitHub Pages
+## EdgeOne 部署
 
-在私有内容仓提交并推送 `main` 后，`Build site for GitHub Pages` 会拉取主题仓的 `main`，打包并将静态文件推到公开仓的 `pages` 分支。公开仓的 `Publish GitHub Pages` 接着发布 `site/`。内容仓的定时任务每小时检查双仓版本，发现单独更新了主题时也会部署。需要立即重建时，可在内容仓的 Actions 手动运行同一个工作流。
-
-构建时才覆盖网址和 `/shirone-blog/` 路径，本地预览仍从根路径访问。发布分支由工作流维护。主题仓的 `Shirone private build to Pages` 部署密钥对应内容仓 Actions 的 `PAGES_PUBLISH_KEY`，其授权范围是这个公开仓库。
+EdgeOne 绑定主题仓的 `main` 分支。构建时通过 `CONTENT_REPO_URL` 读取私有内容仓，执行 `pnpm build`，发布 `dist/`。内容仓的 `config/site.yaml` 提供正式站点地址，使用根路径时将 `base` 设为 `/`。
 
 ## 完整搜索预览
 

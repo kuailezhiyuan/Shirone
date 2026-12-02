@@ -8,10 +8,10 @@
 
 ## 启动
 
-本项目使用 `.nvmrc` 指定的 Node.js 26.13.1，以及 `package.json` 指定的 pnpm 11.28.2。
+本地开发使用 Node.js 26.13.1 和 pnpm 11.28.2。EdgeOne 构建使用控制台选择的 Node.js 24.18.0。
 
 ```sh
-nvm use
+nvm use 26.13.1
 corepack pnpm install --frozen-lockfile
 corepack pnpm dev --host 0.0.0.0 --port 4391
 ```
@@ -19,7 +19,7 @@ corepack pnpm dev --host 0.0.0.0 --port 4391
 在另一个终端中，从主题仓运行：
 
 ```sh
-nvm use
+nvm use 26.13.1
 corepack pnpm content:watch
 ```
 
